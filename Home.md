@@ -11,6 +11,8 @@ The framework is undergoing the world's slowest redesign. I'll try to keep progr
 - Distinguish reads from subscriptions so memory doesn't grow unbounded.
 
 ## Progress Log
+This should probably be a blog instead.
+
 ### Dec 14th, 2019
 I just came out of a deep rabbit hole researching operation logs as a potential replacement for the LWW-E-Set, aka the `Register`. Theoretically it would allow foreign key constraints and true node deletion. The rabbit hole ended when I realized operation log compaction implied classical global consistency. Still, it was useful knowledge.
 
