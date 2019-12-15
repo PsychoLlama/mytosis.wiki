@@ -1,4 +1,3 @@
-# Mytosis type bindings
 In order to create a new CRDT you have to define a type, then construct a new instance of that type.
 
 Each type can be migrated. When the database receives a value from an old version, it's live-migrated to the latest version before being processed.
