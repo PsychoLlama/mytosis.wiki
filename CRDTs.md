@@ -128,6 +128,4 @@ QUERY {
 
 Historical note: I kept thinking about this. I didn't know of a way to implement it that wouldn't bleed into every other layer or couple tightly with a particular storage adapter. So I took a step back and rephrased the problem as one of Order Theory: I needed a totally ordered set of elements (where the "set" is interchangeable with `List` in this context). Rust's `std::cmp::Ord` trait came to mind. Instead of imperatively managing an order through a linked list, a comparison function could declaratively indicate if the element was greater or less than another. A little more mental wandering took me to CouchDB-style views which use a predefined string lexicographic comparison to form a totally ordered map and asks the developer to implement a function which converts elements to orderable strings.
 
-So the problem shifted domains. Instead of building a `List` type, each element just needs an orderable string. On the other hand, now I need to implement CouchDB-style views...
-
-TODO: write a wiki page describing BTree indexing.
+So the problem shifted domains. Instead of building a `List` type, each element just needs an orderable string. On the other hand, now I need to implement CouchDB-style views... See [Paginated Lists](https://github.com/PsychoLlama/mytosis/wiki/Paginated-Lists) for more details.
