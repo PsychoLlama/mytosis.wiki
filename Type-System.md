@@ -69,4 +69,6 @@ const type = new Definition(typeName)
 }
 ```
 
-// end of thought stream
+---
+
+Coming back to these notes after a while, I'm tempted to use a file instead of an API and force the developer to manage types opaquely through a command line app. That would make it harder to accidentally delete migration history, it would be easier to manage cyclic type dependencies, it would remove JavaScript dependence, and the developer wouldn't be forced to read such a hideous API.
