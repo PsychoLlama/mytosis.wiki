@@ -21,7 +21,7 @@ The `Register` is a [LWW-E-Set](https://github.com/aphyr/meangirls#lww-element-s
 }
 ```
 
-Integrating an update happens in several steps:
+### Integrating Updates
 - Validate `update` against the schema. If it fails, discard the update.
 - If `update.clock < currentState.clock` then break. Our current state is newer.
 - If `update.clock > currentState.clock` then replace `currentState` with `update`. Theirs is newer.
@@ -54,7 +54,7 @@ Similar to an `RegisterExample`, but with a patch-based merge strategy.
 }
 ```
 
-Integrating updates happens in several steps:
+### Integrating Updates
 - Validate `update` against the schema. If it fails, discard the update.
 - For all fields on `update`
   - Call through to the field's `Register` merge function with `currentState[field]` and `update[field]`
