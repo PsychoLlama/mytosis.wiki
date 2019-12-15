@@ -29,7 +29,7 @@ The `Register` is a [LWW-E-Set](https://github.com/aphyr/meangirls#lww-element-s
 
 The mechanics of deterministically serializing JSON isn't described here. See [the wiki page](https://github.com/PsychoLlama/mytosis/wiki/Register-CRDT) for more details.
 
-## Struct
+## [Struct](https://github.com/PsychoLlama/mytosis/wiki/Struct-CRDT)
 > **Status:** relatively solid
 
 The `Struct` combines registers into a predefined structure.
