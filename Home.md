@@ -1,5 +1,5 @@
 # Mytosis Redesign
-The framework is undergoing the world's slowest redesign. I'll try to keep progress visible here on the wiki.
+The framework is undergoing the world's slowest redesign. I'll try this wiki updated with my progress.
 
 ## Design Goals
 - Add support for more than one type of CRDT in the graph (e.g. text documents).
