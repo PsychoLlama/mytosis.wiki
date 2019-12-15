@@ -78,10 +78,18 @@ Here are some ideas on how to combat unbounded growth:
 
 A collaborative text document.
 
-I haven't settled on an implementation, but my favorite so far is the Causal Tree (ordered trees where each leaf node is an operation - [reference](http://archagon.net/blog/2018/03/24/data-laced-with-history/)). The `Document` type would mark a significant deviation from other CRDT types because the space complexity is unbounded.
+I haven't settled on an implementation, but my favorite so far is the Causal Tree (ordered trees where each leaf node is an operation - [reference](http://archagon.net/blog/2018/03/24/data-laced-with-history/)).
+
+Beyond two or more people being able to edit text simultaneously, other features may be necessary:
+- Cursor position tracking
+- Undo/redo history
+- Embedded metadata (e.g. a marker that says "this thing is an image with URL "abc")
+- Merge-friendly state snapshots for quickly loading large documents
+
+I need more use cases and experience to better balance the tradeoffs.
 
 ## List
-> **Status:** dropped
+> **Status:** dropped  
 > No matter how I approached it, performance and space complexity suffered. I'm playing around with the idea of CouchDB-style views instead.
 
 A linked list capable of storing infinite items and doing dynamic inserts/splicing.
