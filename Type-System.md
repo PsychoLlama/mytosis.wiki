@@ -1,73 +1,50 @@
-In order to create a new CRDT you have to define a type, then construct a new instance of that type.
+> **Note:** types are very much a work in progress. All this is subject to change.
 
-Each type can be migrated. When the database receives a value from an old version, it's live-migrated to the latest version before being processed.
+Types are fundamental to the redesign. They're at the core of everything I'm striving for.
 
-> **Note:** this is all very much a work in progress.
+Mytosis defines a few base types. Everything else is built on those. They are:
+- `string`
+- `number`
+- `boolean`
+- `pointer` (a `string` + the type of thing it points to)
+- `literal` (a literal primitive value)
+- `union` (represents one of a set of types)
+- `Composite` (an object whose fields are known in advance)
 
-## Syntax
+There's also a notion of a `derivation`, a type derived from a primitive. For example, `date` might be a derivation of a UTC-based ISO string.
+
+These types can be mixed and matched in order to create some interesting type signatures. For example:
 ```js
-import { createSchema, types as t } from 'mytosis'
+// An enum of strings
+union([literal('online'), literal('offline')])
 
-// Initial definition.
-const schema = createSchema({
-  User: t.Struct.define(function({ string }) {
-    this.defineFields({
-      name: string,
-    })
-  }),
-  date: t.Primitive.define(function({ string }) {
-    return {
-      base: string,
-      isValid: date => date instanceof Date,
-      serialize: date => date.toISOString(),
-      deserialize: date => new Date(date),
-    }
-  }),
-})
+// A user-ish object
+const User = Composite({ firstName: string, lastName: string })
 
-// Apply some migrations.
-schema.migrate({
-  User({ date, oneOf }) {
-    this.defineFields({
-      startDate: oneOf([date, null]),
-    })
-  },
-})
+// A nullable user
+union([pointer(User), literal(null)])
+```
 
-// Create a new instance of a type.
-const { User } = schema.types;
-const user = User.create({
-  startDate: new Date(),
-  name: 'Steve',
+Composite types are an internal mechanism - they won't be exposed to the end developer. Composites are used to define higher-level types such as Registers and Structs. When you define a new Register, it wraps the type information with extra metadata internal to the CRDT:
+```js
+const createRegister = valueType => Composite({
+  type: string,
+  clock: number,
+  value: valueType,
 })
 ```
 
-## Types
-Everything is built on a set of types built into Mytosis. Some are CRDTs, some are just primitives.
+In addition, if you pass a reference to another Register or Struct, it'll replace that reference with a pointer. But that has nothing to do with the type system. I'm getting off topic.
 
-```js
-// Models a single value
-types.Register
+## Migrations
+This is where stuff gets interesting! There's a high likelihood that you'll change your schema at some point in the future. Migrations help you do that.
 
-// Models key-value pairs
-types.Struct
+Migrations are applied in a set. If any migration fails, it rolls back to the original value. Each set of migrations bumps a migration version number by 1 (you might've seen `type@version` in some other wiki pages).
 
-// Defines a custom primitive (derives from a JSON value)
-types.Primitive
-```
+There's one major limitation: you can't define your own migration operations in code. You have to pick from the list of supported operations.
 
-When you define a new type, it produces a type constructor that exposes schema hooks, such as the initial definition, later migrations, and instantiation.
-```js
-const Definition = types.Register.define(function define({ string }) {})
-const type = new Definition(typeName)
-
-{
-  getInitialDefinition({ typeName }),
-  applyMigration({ graph, migration }),
-  getInterface(),
-}
-```
-
----
-
-Coming back to these notes after a while, I'm tempted to use a file instead of an API and force the developer to manage types opaquely through a command line app. That would make it harder to accidentally delete migration history, it would be easier to manage cyclic type dependencies, it would remove JavaScript dependence, and the developer wouldn't be forced to read such a hideous API.
+Here's the list of supported migrations:
+- Add field (requires a default value)
+- Remove field (deletes the data too)
+- Change type of field (coerces any existing data into the new type)
+- Rename field (moves data along with it)
