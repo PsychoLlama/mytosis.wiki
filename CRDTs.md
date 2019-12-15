@@ -2,7 +2,7 @@ The data structures and merge algorithms implemented by Mytosis
 
 Every CRDT is automatically assigned a uuid that starts with a constant denoting the CRDT type. For example `Register` types will always start the UUID string with `0`. This allows Mytosis to know what type of CRDT to expect, preventing malicious actors from corrupting the graph by resolving a `Register` instead of a `Struct`, for example.
 
-## Register
+## [Register](https://github.com/PsychoLlama/mytosis/wiki/Register-CRDT)
 > **Status:** relatively solid
 
 The `Register` is a [LWW-E-Set](https://github.com/aphyr/meangirls#lww-element-set) with inline garbage collection.
@@ -27,7 +27,7 @@ The `Register` is a [LWW-E-Set](https://github.com/aphyr/meangirls#lww-element-s
 - If `update.clock > currentState.clock` then replace `currentState` with `update`. Theirs is newer.
 - If `update.clock == currentState.clock` then deterministically serialize both states and choose the lexicographically greater of the two.
 
-The mechanics of deterministically serializing JSON isn't described here.
+The mechanics of deterministically serializing JSON isn't described here. See [the wiki page](https://github.com/PsychoLlama/mytosis/wiki/Register-CRDT) for more details.
 
 ## Struct
 > **Status:** relatively solid
