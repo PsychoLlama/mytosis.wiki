@@ -1,6 +1,6 @@
 The data structures and merge algorithms implemented by Mytosis
 
-Every CRDT is automatically assigned a uuid that starts with a constant denoting the CRDT type. For example `Register` types will always start the UUID string with `0`. This allows Mytosis to know what type of CRDT to expect, preventing malicious actors from corrupting the graph by resolving a `Register` instead of a `Struct`, for example.
+Every CRDT is automatically assigned a uuid that starts with a constant denoting the CRDT type. For example `Register` types will always start the UUID string with `0`. This allows Mytosis to know what type of CRDT to expect, preventing malicious actors from corrupting the graph by resolving a `Register` instead of a `Record`, for example.
 
 ## [Register](https://github.com/PsychoLlama/mytosis/wiki/Register-CRDT)
 > **Status:** relatively solid
@@ -29,15 +29,15 @@ The `Register` is a [LWW-E-Set](https://github.com/aphyr/meangirls#lww-element-s
 
 The mechanics of deterministically serializing JSON isn't described here. See [the wiki page](https://github.com/PsychoLlama/mytosis/wiki/Register-CRDT) for more details.
 
-## [Struct](https://github.com/PsychoLlama/mytosis/wiki/Struct-CRDT)
+## [Record](https://github.com/PsychoLlama/mytosis/wiki/Record-CRDT)
 > **Status:** relatively solid
 
-The `Struct` combines registers into a predefined structure.
+The `Record` combines registers into a predefined structure.
 Similar to an `RegisterExample`, but with a patch-based merge strategy.
 
 ```js
 {
-  type: 'Struct@1',
+  type: 'Record@1',
   id: '<uuid>',
   value: {
     field1: {
@@ -64,9 +64,9 @@ Concurrent updates on separate fields merge together. Ideally it would detect co
 ## Map
 > **Status:** speculative
 
-`Map` is a variation of `Struct`. It maps arbitrary keys to `Register` values. Objects are referenced by ID.
+`Map` is a variation of `Record`. It maps arbitrary keys to `Register` values. Objects are referenced by ID.
 
-`Struct` has the advantage of knowing all fields ahead of time. `Map` doesn't have that advantage. That poses a problem: `Map` suffers from unbounded space complexity because keys can never be truly deleted (otherwise the old value might pop up again - yay distributed systems).
+`Record` has the advantage of knowing all fields ahead of time. `Map` doesn't have that advantage. That poses a problem: `Map` suffers from unbounded space complexity because keys can never be truly deleted (otherwise the old value might pop up again - yay distributed systems).
 
 Here are some ideas on how to combat unbounded growth:
 - Say that deletes are unreliable and add a developer-configured GC boundary (e.g. delete tombstones after 45 days).
