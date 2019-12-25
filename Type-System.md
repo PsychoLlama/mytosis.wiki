@@ -48,3 +48,5 @@ Here's the list of supported migrations:
 - Remove field (deletes the data too)
 - Change type of field (coerces any existing data into the new type)
 - Rename field (moves data along with it)
+
+Since you have no immediate consistency guarantees, there aren't any cross-type migrations. You can't move something from one "table" to another, you can only rename it. There might be safe ways around this. I haven't thought of them yet.
