@@ -25,7 +25,7 @@ const User = Composite({ firstName: string, lastName: string })
 union([pointer(User), literal(null)])
 ```
 
-Composite types are an internal mechanism - they won't be exposed to the end developer. Composites are used to define higher-level types such as Registers and Structs. When you define a new Register, it wraps the type information with extra metadata internal to the CRDT:
+Composite types are an internal mechanism - they won't be exposed to the end developer. Composites are used to define higher-level types such as Registers and Records. When you define a new Register, it wraps the type information with extra metadata internal to the CRDT:
 ```js
 const createRegister = valueType => Composite({
   type: string,
@@ -34,7 +34,7 @@ const createRegister = valueType => Composite({
 })
 ```
 
-In addition, if you pass a reference to another Register or Struct, it'll replace that reference with a pointer. But that has nothing to do with the type system. I'm getting off topic.
+In addition, if you pass a reference to another Register or Record, it'll replace that reference with a pointer. But that has nothing to do with the type system. I'm getting off topic.
 
 ## Migrations
 This is where stuff gets interesting! There's a high likelihood that you'll change your schema at some point in the future. Migrations help you do that.
