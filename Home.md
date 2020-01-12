@@ -13,6 +13,11 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### Jan 12, 2020
+I keep thinking about operation logs. Since globally consistent compaction is a no-go, the only thing left is locally consistent compaction. The biggest question is how to handle compaction conflicts between peers. I depend on metadata in order to merge replicas, but the whole point of compaction is _deleting_ that metadata. It's like merging two git histories without a shared branch.
+
+Some ideas have been percolating. I've written about them in the [Operation Log Compaction](https://github.com/PsychoLlama/mytosis/wiki/Operation-Log-Compaction) article. Nothing solid, just ideas.
+
 ### Dec 14th, 2019
 I just came out of a deep rabbit hole researching operation logs as a potential replacement for the LWW-E-Set, aka the `Register`. Theoretically it would allow foreign key constraints and true node deletion. The rabbit hole ended when I realized operation log compaction implied classical global consistency. Still, it was useful knowledge.
 
