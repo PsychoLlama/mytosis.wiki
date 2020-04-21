@@ -13,6 +13,11 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### Apr 20, 2020
+Life got complicated. COVID-19 inflated the sense of urgency at my day job. I've been working on video conferencing applications for the last 2 years. You can imagine how that's going.
+
+I don't have time for anything else. I hope life calms down soon. It probably won't.
+
 ### Jan 12, 2020
 I keep thinking about operation logs. Since globally consistent compaction is a no-go, the only thing left is locally consistent compaction. The biggest question is how to handle compaction conflicts between peers. I depend on metadata in order to merge replicas, but the whole point of compaction is _deleting_ that metadata. It's like merging two git histories without a shared branch.
 
