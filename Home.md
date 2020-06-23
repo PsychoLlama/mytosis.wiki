@@ -13,6 +13,11 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### June 22, 2020
+Things have started to calm down again. I'm returning my attention to learning formal proof systems and solving convergent op-log compaction. I'm planning a few side projects with OCaml since ML underpins many proof assistants ([Isabelle](https://isabelle.in.tum.de/) with Standard ML, [Coq](https://coq.inria.fr/) with OCaml). Developing an intuition seems immediately useful. And fun 🙂
+
+No commitments, but I've also considered implementing a proof of concept [ORDT](http://archagon.net/blog/2018/03/24/data-laced-with-history/#what-is-an-ordt) to make the problem of op-log compaction more concrete. 
+
 ### Apr 20, 2020
 Life got complicated. COVID-19 inflated the sense of urgency at my day job. I've been working on video conferencing applications for the last 2 years. You can imagine how that's going.
 
