@@ -13,6 +13,13 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### April 26, 2021
+Whew, it's been nearly a year. Since the last update, life got busy again. I ended up quitting my job and starting a sabbatical. My attention has been focused on infrastructure, computer hardware, and diving deeper into linux. So not much software.
+
+Yesterday had a breakthrough moment. A nagging thought about mixing paxos with vector clocks... I've got an algorithm written down. There's a chance this might really work. I'm talking about a transaction log with compaction and checkpointing. It could scale above thousands of peers, they could go offline, continue editing, and still resynchronize without blocking compaction or losing data.
+
+Or maybe I've missed something obvious and it could never work in practice. I'll do some more tests and post the algorithm when I'm more certain.
+
 ### June 22, 2020
 Things have started to calm down again. I'm returning my attention to learning formal proof systems and solving convergent op-log compaction. I'm planning a few side projects with OCaml since ML underpins many proof assistants ([Isabelle](https://isabelle.in.tum.de/) with Standard ML, [Coq](https://coq.inria.fr/) with OCaml). Developing an intuition seems immediately useful. And fun 🙂
 
