@@ -13,6 +13,11 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### July 3, 2021
+I've made the algorithm public: https://github.com/PsychoLlama/timber-protocol
+
+It's complex enough that I'm not sure I can actually implement it on my own. I've failed a few times trying. It could be made a lot simpler without checkpointing or compaction so I might try my hand there instead, just as a proof of what it could do. Who knows. It takes so long for these projects to reach completion, maybe it's enough that the algorithm is out there.
+
 ### April 26, 2021
 Whew, it's been nearly a year. Since the last update, life got busy again. I ended up quitting my job and starting a sabbatical. My attention has been focused on infrastructure, computer hardware, and diving deeper into linux. So not much software.
 
