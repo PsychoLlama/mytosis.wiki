@@ -13,6 +13,13 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### April 28, 2022
+Apparently these moments of inspiration only come annually. Shortly after my last update I attempted the simpler version of Timber without checkpointing or compaction, what I call Woodland, but it quickly got complicated. It was the type of complexity that grows from a poor foundation. I was still missing some underlying principle of simplicity.
+
+Recently I watched a programming talk by Pat Helland titled [Immutability Changes Everything](https://vimeo.com/52831373). It was an excellent presentation and got me thinking how Woodland could be restructured as a series of immutable data structures. After a few days of massaging the idea, everything fell into place. I'd finally discovered the underlying principle that was holding me back.
+
+I hope to have this published as a small library in the next two months.
+
 ### July 3, 2021
 I've made the algorithm public: https://github.com/PsychoLlama/timber-protocol
 
