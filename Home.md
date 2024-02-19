@@ -13,6 +13,11 @@ The framework is undergoing the world's slowest redesign. I'll try this wiki upd
 ## Progress Log
 This should probably be a blog instead.
 
+### February 19, 2024
+I'm still fascinated by this space, but my interests have grown to encompass more than a human can reasonably manage. This has become another side project in the "to be completed" pile. I'm sure I'll stay involved and curious, but I'm afraid I may never devote the same amount of time again. Anyone reading this probably knows the feeling.
+
+I'm not sure why I keep writing these updates. Nobody reads them except me. Maybe it's nostalgia.
+
 ### April 28, 2022
 Apparently these moments of inspiration only come annually. Shortly after my last update I attempted the simpler version of Timber without checkpointing or compaction, what I call Woodland, but it quickly got complicated. It was the type of complexity that grows from a poor foundation. I was still missing some underlying principle of simplicity.
 
